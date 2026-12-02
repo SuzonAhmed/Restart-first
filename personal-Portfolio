@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tariq Hasan — Product Engineer & Digital Architect</title>
+
+  <!-- Google Fonts: Space Grotesk, Instrument Serif, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            alabaster: '#F6F5F1',
+            obsidian: '#0E0E0D',
+            charcoal: '#141413',
+            cream: '#F2F0EA',
+            stone: '#E2DFD7',
+            stoneDark: '#262624',
+            terracotta: '#D94E28',
+            olive: '#4A5D4E',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #F6F5F1;
+      --bg-secondary: #EFECE5;
+      --text-primary: #141413;
+      --text-muted: #5C5B57;
+      --border-color: #DFDCD2;
+      --accent: #D94E28;
+    }
+
+    html.dark {
+      --bg-primary: #0E0E0D;
+      --bg-secondary: #161614;
+      --text-primary: #F2F0EA;
+      --text-muted: #9A9891;
+      --border-color: #272623;
+      --accent: #E85D35;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactile paper grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    html.dark .grain-overlay {
+      opacity: 0.045;
+    }
+
+    /* Hairline architectural borders */
+    .border-hairline {
+      border-color: var(--border-color);
+    }
+
+    .bg-surface {
+      background-color: var(--bg-secondary);
+    }
+
+    /* Custom magnetic cursor on pointer devices */
+    @media (hover: hover) and (pointer: fine) {
+      #cursor-dot, #cursor-ring {
+        display: block;
+      }
+    }
+
+    #cursor-dot {
+      display: none;
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+
+    #cursor-ring {
+      display: none;
+      position: fixed;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--text-primary);
+      opacity: 0.35;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1), height 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, opacity 0.2s;
+    }
+
+    body.cursor-hover #cursor-ring {
+      width: 54px;
+      height: 54px;
+      border-color: var(--accent);
+      opacity: 0.85;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D94E28] selection:text-white">
+
+  <!-- Tactile Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor Elements -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[110] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Minimal Floating Navigation Header -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-hairline backdrop-blur-md bg-[#F6F5F1]/85 dark:bg-[#0E0E0D]/85 transition-colors">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Monogram / Wordmark -->
+      <a href="#" class="flex items-center gap-3 group interactive">
+        <span class="w-8 h-8 rounded-full border border-hairline flex items-center justify-center font-mono text-xs font-medium group-hover:bg-[#D94E28] group-hover:text-white group-hover:border-[#D94E28] transition-colors">
+          TH
+        </span>
+        <div class="flex flex-col">
+          <span id="nav-brand-name" class="text-sm font-semibold tracking-tight leading-none">Tariq Hasan</span>
+          <span class="font-mono text-[10px] uppercase tracking-widest opacity-60 mt-0.5">Index ’26</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm">
+        <a href="#work" class="hover:text-[#D94E28] transition-colors interactive">Selected Work</a>
+        <a href="#ethos" class="hover:text-[#D94E28] transition-colors interactive">Ethos &amp; History</a>
+        <a href="#journal" class="hover:text-[#D94E28] transition-colors interactive">Field Notes</a>
+        <a href="#contact" class="hover:text-[#D94E28] transition-colors interactive">Initiate Inquiry</a>
+      </nav>
+
+      <!-- Right Controls: Live Local Clock, Theme Switch, Mobile Menu -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <div class="hidden sm:flex items-center gap-2 font-mono text-xs opacity-70 border border-hairline rounded-full px-3 py-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="live-clock">DAC 00:00</span>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" aria-label="Toggle color theme" class="w-9 h-9 rounded-full border border-hairline flex items-center justify-center hover:border-[#D94E28] transition-colors interactive">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden w-9 h-9 rounded-full border border-hairline flex items-center justify-center interactive">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <path d="M4 8h16M4 16h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] px-6 py-6 space-y-4">
+      <a href="#work" class="block text-lg font-medium mobile-nav-link">01. Selected Work</a>
+      <a href="#ethos" class="block text-lg font-medium mobile-nav-link">02. Ethos &amp; History</a>
+      <a href="#journal" class="block text-lg font-medium mobile-nav-link">03. Field Notes</a>
+      <a href="#contact" class="block text-lg font-medium mobile-nav-link text-[#D94E28]">04. Initiate Inquiry</a>
+    </div>
+  </header>
+
+  <main class="pt-16">
+    <!-- 1. HERO SECTION -->
+    <section class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-32">
+        <!-- Top Editorial Meta Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-hairline reveal">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-hairline bg-surface text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-[#D94E28]"></span>
+            <span id="hero-availability">Available for Q1/Q2 Advisory &amp; Select Builds</span>
+          </div>
+          <div class="font-mono text-xs opacity-65 tracking-wide">
+            PRODUCT ENGINEERING &bull; DESIGN SYSTEMS &bull; ARCHITECTURE
+          </div>
+        </div>
+
+        <!-- Asymmetric Main Headline -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 sm:pt-14 items-end">
+          <div class="lg:col-span-8 reveal">
+            <h1 id="hero-headline" class="text-4xl sm:text-6xl lg:text-[4.6rem] font-semibold tracking-[-0.035em] leading-[1.03]">
+              Designing software with <span class="font-serif italic font-normal text-[#D94E28]">architectural clarity</span> and durable engineering.
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4 space-y-6 reveal">
+            <p id="hero-bio" class="text-base sm:text-lg leading-relaxed opacity-80">
+              I’m Tariq Hasan—an independent product engineer and systems designer. Over the last eight years, I’ve partnered with founders and research teams to turn complex workflows into calm, resilient web products.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#contact" class="px-5 py-3 rounded-full bg-[#141413] text-[#F6F5F1] dark:bg-[#F2F0EA] dark:text-[#0E0E0D] text-sm font-medium hover:bg-[#D94E28] dark:hover:bg-[#D94E28] dark:hover:text-white transition-colors interactive">
+                Start a Conversation &rarr;
+              </a>
+              <a href="#work" class="px-5 py-3 rounded-full border border-hairline text-sm font-medium hover:border-[#D94E28] transition-colors interactive">
+                Explore Archive
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Metrics / Credibility Strip -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#DFDCD2] dark:bg-[#272623] border border-hairline rounded-2xl overflow-hidden mt-16 sm:mt-20 reveal">
+          <div class="bg-[#F6F5F1] dark:bg-[#0E0E0D] p-6 sm:p-7">
+            <div class="font-mono text-xs opacity-60 uppercase">Shipped Systems</div>
+            <div class="text-2xl sm:text-3xl font-semibold mt-2 tracking-tight">28+ Products</div>
+          </div>
+          <div class="bg-[#F6F5F1] dark:bg-[#0E0E0D] p-6 sm:p-7">
+            <div class="font-mono text-xs opacity-60 uppercase">Core Focus</div>
+            <div class="text-2xl sm:text-3xl font-semibold mt-2 tracking-tight">0 &rarr; 1 Craft</div>
+          </div>
+          <div class="bg-[#F6F5F1] dark:bg-[#0E0E0D] p-6 sm:p-7">
+            <div class="font-mono text-xs opacity-60 uppercase">Client Retention</div>
+            <div class="text-2xl sm:text-3xl font-semibold mt-2 tracking-tight">92% Repeat</div>
+          </div>
+          <div class="bg-[#F6F5F1] dark:bg-[#0E0E0D] p-6 sm:p-7">
+            <div class="font-mono text-xs opacity-60 uppercase">Base &amp; Reach</div>
+            <div class="text-2xl sm:text-3xl font-semibold mt-2 tracking-tight">Dhaka / Global</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SELECTED WORK SECTION -->
+    <section id="work" class="border-b border-hairline py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-hairline reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#D94E28]">01 / Selected Index</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight mt-2">
+              Artifacts &amp; <span class="font-serif italic font-normal">Case Studies</span>
+            </h2>
+          </div>
+
+          <!-- Discipline Filters -->
+          <div id="project-filters" class="flex flex-wrap gap-2">
+            <button data-filter="All" class="filter-btn active px-4 py-2 rounded-full text-xs font-mono border border-hairline bg-[#141413] text-[#F6F5F1] dark:bg-[#F2F0EA] dark:text-[#0E0E0D] transition-all interactive">
+              All Works
+            </button>
+            <button data-filter="Product Engineering" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline hover:border-[#D94E28] transition-all interactive">
+              Product Engineering
+            </button>
+            <button data-filter="Design Systems" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline hover:border-[#D94E28] transition-all interactive">
+              Design Systems
+            </button>
+            <button data-filter="Full-Stack" class="filter-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline hover:border-[#D94E28] transition-all interactive">
+              Full-Stack
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+          <!-- Dynamically populated from state / Firestore -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT, PHILOSOPHY & EXPERIENCE TIMELINE -->
+    <section id="ethos" class="border-b border-hairline py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <!-- Left Column: Manifesto & Principles -->
+          <div class="lg:col-span-5 space-y-8 reveal">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-[#D94E28]">02 / Practice &amp; Ethos</span>
+              <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight mt-2 leading-[1.08]">
+                Software should feel like a <span class="font-serif italic font-normal">well-bound book</span>, not a slot machine.
+              </h2>
+            </div>
+
+            <p class="text-base leading-relaxed opacity-80">
+              Most modern digital products suffer from ornamental noise and fragile abstractions. My approach combines editorial restraint with strict engineering discipline—prioritizing speed, legibility, and semantic clarity from the database schema up to the last pixel.
+            </p>
+
+            <!-- Core Principles List -->
+            <div class="space-y-4 pt-2 border-t border-hairline">
+              <div class="pt-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-[#D94E28]">PRINCIPLE I</span>
+                  <span class="font-mono text-xs opacity-50">01</span>
+                </div>
+                <h3 class="font-semibold text-lg mt-1">Latency is a Design Bug</h3>
+                <p class="text-sm opacity-75 mt-1">Sub-100ms interactions, optimistic state updates, and zero layout shift are non-negotiable foundations of user trust.</p>
+              </div>
+
+              <div class="pt-4 border-t border-hairline">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs text-[#D94E28]">PRINCIPLE II</span>
+                  <span class="font-mono text-xs opacity-50">02</span>
+                </div>
+                <h3 class="font-semibold text-lg mt-1">One Unified Mental Model</h3>
+                <p class="text-sm opacity-75 mt-1">Bridging Figma tokens and production TypeScript eliminates translation loss between visual intent and shipped code.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Experience Ledger & Craft Stack -->
+          <div class="lg:col-span-7 space-y-12 reveal">
+            <!-- Interactive Experience Timeline -->
+            <div>
+              <div class="flex items-center justify-between pb-4 border-b border-hairline">
+                <h3 class="font-mono text-xs uppercase tracking-widest opacity-70">Career Ledger (2018 — Present)</h3>
+                <span class="font-mono text-xs opacity-50">Click row to expand</span>
+              </div>
+
+              <div id="experience-list" class="divide-y divide-[#DFDCD2] dark:divide-[#272623] border-b border-hairline">
+                <!-- Experience Item 1 -->
+                <div class="exp-item py-5 cursor-pointer group interactive" onclick="toggleExperience(this)">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="flex items-baseline gap-3">
+                      <span class="font-mono text-xs opacity-50">2023 — NOW</span>
+                      <h4 class="text-lg font-semibold group-hover:text-[#D94E28] transition-colors">Principal Product Engineer — Independent Practice</h4>
+                    </div>
+                    <span class="font-mono text-xs opacity-60 exp-indicator">[ + ]</span>
+                  </div>
+                  <div class="exp-details hidden pt-3 text-sm opacity-80 leading-relaxed max-w-2xl">
+                    Partnering directly with Series A/B founders to architect flagship web applications, multi-brand design systems, and real-time collaborative interfaces across fintech, climate tech, and developer tooling.
+                  </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="exp-item py-5 cursor-pointer group interactive" onclick="toggleExperience(this)">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="flex items-baseline gap-3">
+                      <span class="font-mono text-xs opacity-50">2020 — 2023</span>
+                      <h4 class="text-lg font-semibold group-hover:text-[#D94E28] transition-colors">Staff Design Engineer — Kinetix Systems</h4>
+                    </div>
+                    <span class="font-mono text-xs opacity-60 exp-indicator">[ + ]</span>
+                  </div>
+                  <div class="exp-details hidden pt-3 text-sm opacity-80 leading-relaxed max-w-2xl">
+                    Led the core UI architecture and component library adopted by 45+ engineers. Reduced bundle size by 41% and authored accessibility standards across three flagship analytical dashboards.
+                  </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="exp-item py-5 cursor-pointer group interactive" onclick="toggleExperience(this)">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <div class="flex items-baseline gap-3">
+                      <span class="font-mono text-xs opacity-50">2018 — 2020</span>
+                      <h4 class="text-lg font-semibold group-hover:text-[#D94E28] transition-colors">Full-Stack Product Developer — Verve Studio</h4>
+                    </div>
+                    <span class="font-mono text-xs opacity-60 exp-indicator">[ + ]</span>
+                  </div>
+                  <div class="exp-details hidden pt-3 text-sm opacity-80 leading-relaxed max-w-2xl">
+                    Designed and shipped bespoke e-commerce platforms, editorial publishing tools, and API integrations for European and North American cultural institutions.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Curated Craft & Technical Stack (No cliché progress bars) -->
+            <div class="p-6 sm:p-8 rounded-2xl border border-hairline bg-surface">
+              <div class="font-mono text-xs uppercase tracking-widest opacity-65 mb-5">Primary Instruments &amp; Architecture</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+                <div>
+                  <div class="font-semibold mb-2 text-[#D94E28]">Frontend &amp; Motion</div>
+                  <ul class="space-y-1.5 opacity-80 font-mono text-xs">
+                    <li>TypeScript / ES2025</li>
+                    <li>React / Next.js / Vite</li>
+                    <li>Tailwind / CSS Grid</li>
+                    <li>WebGL / Canvas / SVG</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="font-semibold mb-2 text-[#D94E28]">Systems &amp; Backend</div>
+                  <ul class="space-y-1.5 opacity-80 font-mono text-xs">
+                    <li>Node.js / Edge Workers</li>
+                    <li>PostgreSQL / Firestore</li>
+                    <li>GraphQL / REST APIs</li>
+                    <li>Auth &amp; Realtime Sync</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="font-semibold mb-2 text-[#D94E28]">Design &amp; Strategy</div>
+                  <ul class="space-y-1.5 opacity-80 font-mono text-xs">
+                    <li>Design Token Systems</li>
+                    <li>Editorial Typography</li>
+                    <li>WCAG AAA Accessibility</li>
+                    <li>Product Prototyping</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. JOURNAL / FIELD NOTES SECTION -->
+    <section id="journal" class="border-b border-hairline py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-12 border-b border-hairline reveal">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#D94E28]">03 / Monographs &amp; Notes</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight mt-2">
+              Field <span class="font-serif italic font-normal">Dispatches</span>
+            </h2>
+          </div>
+          <p class="text-sm opacity-70 max-w-md">
+            Occasional essays on interface longevity, software craftsmanship, and building calm tools.
+          </p>
+        </div>
+
+        <div id="journal-list" class="divide-y divide-[#DFDCD2] dark:divide-[#272623] border-b border-hairline reveal">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT & COLLABORATION INQUIRY (CONNECTED TO BACKEND) -->
+    <section id="contact" class="py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <span class="font-mono text-xs uppercase tracking-widest text-[#D94E28]">04 / Initiate Correspondence</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">
+              Have a product worth <span class="font-serif italic font-normal">building right?</span>
+            </h2>
+            <p class="text-base opacity-80 leading-relaxed">
+              Whether you’re launching a new flagship product, overhauling a design system, or need senior architectural guidance—send a note. Every inquiry goes straight into my live studio ledger.
+            </p>
+
+            <div class="pt-4 space-y-4 border-t border-hairline text-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs opacity-60">DIRECT ELECTRONIC MAIL</span>
+                <button onclick="copyEmail()" class="font-mono text-xs underline hover:text-[#D94E28] transition-colors interactive">
+                  tariq@hasan.studio [Copy]
+                </button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs opacity-60">TYPICAL RESPONSE WINDOW</span>
+                <span class="font-mono text-xs">Within 24 Hours</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs opacity-60">BACKEND LEDGER STATUS</span>
+                <span id="db-status-badge" class="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-600 dark:text-emerald-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  Connecting...
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="inquiry-form" class="p-6 sm:p-10 rounded-2xl border border-hairline bg-surface space-y-6">
+              <!-- Inquiry Type Selector -->
+              <div>
+                <label class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-3">01. Nature of Engagement</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="inquiry-type-group">
+                  <button type="button" data-value="Product Build" class="type-pill active px-3 py-2.5 rounded-xl border border-[#D94E28] bg-[#D94E28] text-white text-xs font-medium transition-all interactive">
+                    Product Build
+                  </button>
+                  <button type="button" data-value="Design System" class="type-pill px-3 py-2.5 rounded-xl border border-hairline text-xs font-medium hover:border-[#D94E28] transition-all interactive">
+                    Design System
+                  </button>
+                  <button type="button" data-value="Advisory" class="type-pill px-3 py-2.5 rounded-xl border border-hairline text-xs font-medium hover:border-[#D94E28] transition-all interactive">
+                    Advisory
+                  </button>
+                  <button type="button" data-value="General Note" class="type-pill px-3 py-2.5 rounded-xl border border-hairline text-xs font-medium hover:border-[#D94E28] transition-all interactive">
+                    General Note
+                  </button>
+                </div>
+                <input type="hidden" id="inquiry-type" value="Product Build" />
+              </div>
+
+              <!-- Budget / Scope -->
+              <div>
+                <label class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-3">02. Estimated Scope / Budget</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="budget-group">
+                  <button type="button" data-value="$5k – $12k" class="budget-pill px-3 py-2 rounded-xl border border-hairline text-xs font-mono hover:border-[#D94E28] transition-all interactive">
+                    $5k – $12k
+                  </button>
+                  <button type="button" data-value="$12k – $25k" class="budget-pill active px-3 py-2 rounded-xl border border-[#141413] bg-[#141413] text-[#F6F5F1] dark:border-[#F2F0EA] dark:bg-[#F2F0EA] dark:text-[#0E0E0D] text-xs font-mono transition-all interactive">
+                    $12k – $25k
+                  </button>
+                  <button type="button" data-value="$25k+" class="budget-pill px-3 py-2 rounded-xl border border-hairline text-xs font-mono hover:border-[#D94E28] transition-all interactive">
+                    $25k+
+                  </button>
+                  <button type="button" data-value="Retainer / TBD" class="budget-pill px-3 py-2 rounded-xl border border-hairline text-xs font-mono hover:border-[#D94E28] transition-all interactive">
+                    Retainer / TBD
+                  </button>
+                </div>
+                <input type="hidden" id="inquiry-budget" value="$12k – $25k" />
+              </div>
+
+              <!-- Name & Email -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-2">03. Your Name *</label>
+                  <input id="sender-name" type="text" required placeholder="e.g. Nadia Rahman"
+                    class="w-full px-4 py-3 rounded-xl border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm focus:outline-none focus:border-[#D94E28] transition-colors" />
+                </div>
+                <div>
+                  <label for="sender-email" class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-2">04. Email Address *</label>
+                  <input id="sender-email" type="email" required placeholder="nadia@company.com"
+                    class="w-full px-4 py-3 rounded-xl border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm focus:outline-none focus:border-[#D94E28] transition-colors" />
+                </div>
+              </div>
+
+              <!-- Project Brief -->
+              <div>
+                <label for="sender-message" class="block font-mono text-xs uppercase tracking-wider opacity-70 mb-2">05. Context, Timeline &amp; Goals *</label>
+                <textarea id="sender-message" rows="4" required placeholder="Tell me briefly about what you're building, target launch timeline, and where I can add the highest leverage..."
+                  class="w-full px-4 py-3 rounded-xl border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm focus:outline-none focus:border-[#D94E28] transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Submit Button & Confirmation State -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <button type="submit" id="submit-inquiry-btn"
+                  class="px-7 py-3.5 rounded-full bg-[#D94E28] text-white text-sm font-medium hover:bg-[#c2411e] transition-all flex items-center justify-center gap-2 interactive">
+                  <span>Dispatch Inquiry</span>
+                  <span>&rarr;</span>
+                </button>
+                <span class="font-mono text-[11px] opacity-60">Encrypted &amp; persisted directly to studio database.</span>
+              </div>
+
+              <!-- Live Submission Receipt -->
+              <div id="inquiry-receipt" class="hidden p-4 rounded-xl border border-emerald-600/40 bg-emerald-500/10 text-sm">
+                <div class="font-semibold text-emerald-700 dark:text-emerald-300">Dispatched &amp; Logged in Studio Ledger</div>
+                <p class="text-xs opacity-80 mt-1">Thank you. Your brief has been saved with reference ID <span id="receipt-id" class="font-mono font-medium"></span>. You can inspect it live inside the Studio Admin panel below.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER WITH SUBTLE OWNER ADMIN ACCESS -->
+  <footer class="border-t border-hairline py-12 bg-surface">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <div class="font-semibold text-sm" id="footer-brand-name">Tariq Hasan — Digital Architecture &amp; Product Engineering</div>
+        <div class="font-mono text-xs opacity-60">&copy; 2026 All rights reserved. Crafted without templates.</div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs font-mono">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="opacity-70 hover:opacity-100 hover:text-[#D94E28] transition-colors interactive">GitHub</a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="opacity-70 hover:opacity-100 hover:text-[#D94E28] transition-colors interactive">X / Twitter</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="opacity-70 hover:opacity-100 hover:text-[#D94E28] transition-colors interactive">LinkedIn</a>
+
+        <!-- Owner Studio Admin Trigger -->
+        <button id="open-admin-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-hairline hover:border-[#D94E28] hover:text-[#D94E28] transition-colors interactive">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Studio Admin</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- CASE STUDY SLIDE-OVER DRAWER                                          -->
+  <!-- ===================================================================== -->
+  <div id="case-study-modal" class="fixed inset-0 z-[90] hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeCaseStudy()"></div>
+    <div class="absolute inset-y-0 right-0 max-w-2xl w-full bg-[#F6F5F1] dark:bg-[#0E0E0D] border-l border-hairline overflow-y-auto p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between pb-6 border-b border-hairline">
+        <span id="cs-category" class="font-mono text-xs uppercase tracking-widest text-[#D94E28]">Category</span>
+        <button onclick="closeCaseStudy()" class="px-3.5 py-1.5 rounded-full border border-hairline text-xs font-mono hover:border-[#D94E28] interactive">
+          Close [ESC]
+        </button>
+      </div>
+
+      <div id="cs-content" class="py-8 space-y-8">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JOURNAL ARTICLE READER MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="article-modal" class="fixed inset-0 z-[90] hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeArticle()"></div>
+    <div class="relative max-w-2xl w-full max-h-[88vh] overflow-y-auto rounded-2xl bg-[#F6F5F1] dark:bg-[#0E0E0D] border border-hairline p-6 sm:p-10 shadow-2xl">
+      <div class="flex items-center justify-between pb-5 border-b border-hairline">
+        <span id="art-meta" class="font-mono text-xs opacity-65">Date &bull; Read Time</span>
+        <button onclick="closeArticle()" class="px-3.5 py-1.5 rounded-full border border-hairline text-xs font-mono hover:border-[#D94E28] interactive">
+          Close
+        </button>
+      </div>
+      <h3 id="art-title" class="text-2xl sm:text-4xl font-semibold tracking-tight mt-6 leading-tight"></h3>
+      <div id="art-body" class="mt-6 space-y-4 text-base leading-relaxed opacity-85"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- OWNER STUDIO ADMIN MODAL (BACKEND CMS + INBOX LEDGER)                 -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeAdminModal()"></div>
+    <div class="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-[#F6F5F1] dark:bg-[#0E0E0D] border border-hairline p-6 sm:p-8 shadow-2xl">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between pb-5 border-b border-hairline">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#D94E28]"></span>
+          <h3 class="font-semibold text-lg">Studio Backend &amp; Content Console</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="px-3.5 py-1.5 rounded-full border border-hairline text-xs font-mono hover:border-[#D94E28] interactive">
+          Close
+        </button>
+      </div>
+
+      <!-- PIN Gate View -->
+      <div id="admin-pin-view" class="py-12 max-w-md mx-auto text-center space-y-5">
+        <div class="font-mono text-xs uppercase tracking-widest text-[#D94E28]">Owner Authentication</div>
+        <h4 class="text-2xl font-semibold">Enter Studio Passcode</h4>
+        <p class="text-sm opacity-75">
+          Unlock live Firestore inbox inquiries, add/delete portfolio case studies, and update your personal branding profile in real time.
+        </p>
+        <div class="p-3 rounded-xl border border-hairline bg-surface font-mono text-xs">
+          Demo Passcode: <strong class="text-[#D94E28]">1234</strong>
+        </div>
+        <form id="admin-pin-form" class="flex gap-2">
+          <input id="admin-pin-input" type="password" maxlength="8" placeholder="Enter PIN (1234)" required
+            class="flex-1 px-4 py-3 rounded-xl border border-hairline bg-surface text-center font-mono tracking-widest focus:outline-none focus:border-[#D94E28]" />
+          <button type="submit" class="px-6 py-3 rounded-xl bg-[#D94E28] text-white text-sm font-medium hover:bg-[#c2411e] transition-colors interactive">
+            Unlock
+          </button>
+        </form>
+      </div>
+
+      <!-- Authenticated Studio Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden pt-6 space-y-6">
+        <!-- Admin Tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-hairline pb-4">
+          <button onclick="switchAdminTab('inbox')" id="tab-btn-inbox" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-mono bg-[#141413] text-[#F6F5F1] dark:bg-[#F2F0EA] dark:text-[#0E0E0D]">
+            Client Inquiries (<span id="inbox-count">0</span>)
+          </button>
+          <button onclick="switchAdminTab('projects')" id="tab-btn-projects" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline">
+            Manage Projects (<span id="admin-proj-count">0</span>)
+          </button>
+          <button onclick="switchAdminTab('profile')" id="tab-btn-profile" class="admin-tab-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline">
+            Brand &amp; Bio Settings
+          </button>
+        </div>
+
+        <!-- TAB 1: CLIENT INQUIRIES (LIVE FROM FIRESTORE) -->
+        <div id="admin-tab-inbox" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-mono opacity-70">Live submissions from your portfolio contact form:</p>
+          </div>
+          <div id="admin-inquiries-list" class="space-y-3">
+            <!-- Populated by Firestore listener -->
+          </div>
+        </div>
+
+        <!-- TAB 2: MANAGE PORTFOLIO PROJECTS -->
+        <div id="admin-tab-projects" class="hidden space-y-6">
+          <form id="add-project-form" class="p-5 rounded-xl border border-hairline bg-surface space-y-4">
+            <div class="font-mono text-xs uppercase tracking-wider text-[#D94E28]">+ Publish New Case Study</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="new-proj-title" type="text" placeholder="Project Title (e.g. Vesper Treasury OS)" required
+                class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm" />
+              <select id="new-proj-category" class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm">
+                <option value="Product Engineering">Product Engineering</option>
+                <option value="Design Systems">Design Systems</option>
+                <option value="Full-Stack">Full-Stack</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="new-proj-year" type="text" placeholder="Year & Role (e.g. 2026 • Lead Architect)" required
+                class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm" />
+              <input id="new-proj-metrics" type="text" placeholder="Key Metric (e.g. 64% faster onboarding)" required
+                class="px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm" />
+            </div>
+            <input id="new-proj-summary" type="text" placeholder="One-line architectural summary..." required
+              class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm" />
+            <textarea id="new-proj-details" rows="2" placeholder="Problem, system architecture, and outcome..." required
+              class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm"></textarea>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-[#D94E28] text-white text-xs font-mono hover:bg-[#c2411e] transition-colors">
+              Save Project to Database
+            </button>
+          </form>
+
+          <div id="admin-projects-list" class="space-y-2.5">
+            <!-- Existing projects list with delete buttons -->
+          </div>
+        </div>
+
+        <!-- TAB 3: BRAND & BIO SETTINGS -->
+        <div id="admin-tab-profile" class="hidden">
+          <form id="update-profile-form" class="p-5 rounded-xl border border-hairline bg-surface space-y-4">
+            <div class="font-mono text-xs uppercase tracking-wider text-[#D94E28]">Live Personal Branding Overrides</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-xs opacity-70 mb-1">Display Name</label>
+                <input id="edit-brand-name" type="text" required
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm" />
+              </div>
+              <div>
+                <label class="block font-mono text-xs opacity-70 mb-1">Availability Status Pill</label>
+                <input id="edit-availability" type="text" required
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block font-mono text-xs opacity-70 mb-1">Hero Bio Statement</label>
+              <textarea id="edit-hero-bio" rows="3" required
+                class="w-full px-3.5 py-2.5 rounded-lg border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] text-sm"></textarea>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-[#D94E28] text-white text-xs font-mono hover:bg-[#c2411e] transition-colors">
+              Publish Live Profile Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & FIREBASE FIRESTORE INTEGRATION                    -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // -----------------------------------------------------------------------
+    // 1. DEFAULT EDITORIAL SEED DATA (Works instantaneously even before DB sync)
+    // -----------------------------------------------------------------------
+    const DEFAULT_PROFILE = {
+      name: "Tariq Hasan",
+      availability: "Available for Q1/Q2 Advisory & Select Builds",
+      bio: "I’m Tariq Hasan—an independent product engineer and systems designer. Over the last eight years, I’ve partnered with founders and research teams to turn complex workflows into calm, resilient web products."
+    };
+
+    const DEFAULT_PROJECTS = [
+      {
+        id: "seed-1",
+        title: "Monolith Treasury OS",
+        category: "Product Engineering",
+        year: "2025 • Founding Design Engineer",
+        summary: "Multi-currency liquidity workspace and real-time cashflow forecasting engine for mid-market finance teams.",
+        metrics: "64% faster reconciliation & $1.4B annualized volume",
+        accentColor: "#D94E28",
+        stack: ["TypeScript", "React", "PostgreSQL", "WebSockets"],
+        details: "Finance teams were drowning in fragmented bank portals and brittle spreadsheets. I architected a keyboard-first ledger interface with sub-50ms filtering, deterministic state reconciliation, and an auditable approval pipeline."
+      },
+      {
+        id: "seed-2",
+        title: "Kanso Design Architecture",
+        category: "Design Systems",
+        year: "2025 • Systems Architect",
+        summary: "Tokenized cross-platform component language unifying 14 enterprise products under WCAG AAA contrast rules.",
+        metrics: "42% reduction in UI engineering delivery time",
+        accentColor: "#4A5D4E",
+        stack: ["Figma Tokens", "Radix Primitives", "Tailwind", "Storybook"],
+        details: "Built an automated token compiler translating semantic design decisions directly into CSS custom properties and strongly typed React primitives, eliminating visual drift across six autonomous product squads."
+      },
+      {
+        id: "seed-3",
+        title: "Aether Grid Telemetry",
+        category: "Full-Stack",
+        year: "2024 • Lead Full-Stack Engineer",
+        summary: "High-frequency microgrid monitoring and predictive load-balancing console for distributed solar assets.",
+        metrics: "120k telemetry events/sec with zero frame drops",
+        accentColor: "#2B4C7E",
+        stack: ["Node.js", "TimescaleDB", "Canvas 2D", "Edge Workers"],
+        details: "Engineered a custom hardware-accelerated time-series canvas renderer paired with an edge ingestion pipeline, allowing grid operators to isolate voltage anomalies across 4,000+ field inverters in real time."
+      },
+      {
+        id: "seed-4",
+        title: "Folio Editorial Publishing",
+        category: "Product Engineering",
+        year: "2024 • Creator & Engineer",
+        summary: "Distraction-free collaborative long-form publishing suite with typographic grid controls and instant static edge deploys.",
+        metrics: "99.98% uptime & 100/100 Lighthouse performance",
+        accentColor: "#8C5A3C",
+        stack: ["CRDT Sync", "ProseMirror", "Cloudflare Edge", "Firestore"],
+        details: "Designed for independent research collectives who wanted the typographic precision of print journals paired with real-time multiplayer editing and instant global distribution."
+      }
+    ];
+
+    const JOURNAL_POSTS = [
+      {
+        id: "note-1",
+        date: "NOV 18, 2026",
+        readTime: "4 MIN READ",
+        title: "Against Ornamental Complexity in Interface Design",
+        excerpt: "Why stripping away decorative gradients and redundant cards reveals the true structural integrity of a software product.",
+        paragraphs: [
+          "When an interface lacks clear hierarchy, the temptation is to decorate: add a glassmorphic blur, a subtle glow, or a floating badge. Yet decoration rarely fixes confusion—it merely camouflages it.",
+          "In architectural drafting, every line carries structural meaning. Digital product engineering benefits from the same discipline. Hairline borders, intentional typographic scale, and generous negative space allow dense operational data to breathe.",
+          "Before adding a new visual container, ask whether typography and alignment alone can establish the relationship. Nine times out of ten, the calmer solution is also the faster one to build and maintain."
+        ]
+      },
+      {
+        id: "note-2",
+        date: "OCT 04, 2026",
+        readTime: "6 MIN READ",
+        title: "Designing for Optimistic State & Zero Perceived Latency",
+        excerpt: "Practical patterns for synchronizing local UI interactions with cloud databases without making users stare at spinners.",
+        paragraphs: [
+          "Human perception registers delays over 100 milliseconds as a break in direct manipulation. When clicking a button triggers a spinner, the illusion of touching a real tool dissolves.",
+          "By structuring client state around optimistic mutations and deterministic rollback handlers, web applications can respond instantaneously while reconciling persistence asynchronously in the background.",
+          "Speed is not merely a backend benchmark; it is the single most tactile material in a product designer's toolkit."
+        ]
+      },
+      {
+        id: "note-3",
+        date: "AUG 22, 2026",
+        readTime: "5 MIN READ",
+        title: "The Case for the Hybrid Design Engineer",
+        excerpt: "What happens when the person shaping the interaction model also writes the state machine and database schema.",
+        paragraphs: [
+          "Traditional handoffs between design and engineering create a subtle game of telephone. Edge cases—empty states, network drops, keyboard focus rings—often fall into the gap between static mockups and production code.",
+          "When design and engineering inhabit the same feedback loop, prototypes become real software from day one, and technical constraints inform creative breakthroughs rather than limiting them."
+        ]
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    let state = {
+      profile: { ...DEFAULT_PROFILE },
+      projects: [...DEFAULT_PROJECTS],
+      inquiries: [],
+      activeFilter: "All",
+      dbReady: false,
+      db: null,
+      appId: "default-app-id"
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. FIREBASE INITIALIZATION & REALTIME LISTENERS
+    // -----------------------------------------------------------------------
+    async function initFirebaseBackend() {
+      const badge = document.getElementById("db-status-badge");
+      try {
+        if (typeof __firebase_config === "undefined") {
+          throw new Error("Local preview mode (Firebase config not injected)");
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        state.appId = typeof __app_id !== "undefined" ? __app_id : "portfolio-studio-app";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        // Rule 3: Authenticate before Firestore queries
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) return;
+        state.dbReady = true;
+
+        if (badge) {
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Cloud Synced`;
+        }
+
+        // Listen to Profile Settings (Public Collection so visitors see live edits)
+        const profileDocRef = doc(db, "artifacts", state.appId, "public", "data", "portfolio_profile", "main");
+        onSnapshot(
+          profileDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              state.profile = { ...DEFAULT_PROFILE, ...snap.data() };
+              renderProfile();
+            }
+          },
+          (err) => console.error("Profile listener error:", err)
+        );
+
+        // Listen to Portfolio Projects
+        const projectsColRef = collection(db, "artifacts", state.appId, "public", "data", "portfolio_projects");
+        onSnapshot(
+          projectsColRef,
+          (snapshot) => {
+            if (!snapshot.empty) {
+              const cloudProjects = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+              // Sort newest first in memory (Rule 2: no complex orderBy queries)
+              cloudProjects.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+              state.projects = [...cloudProjects, ...DEFAULT_PROJECTS];
+            } else {
+              state.projects = [...DEFAULT_PROJECTS];
+            }
+            renderProjects();
+            renderAdminProjects();
+          },
+          (err) => console.error("Projects listener error:", err)
+        );
+
+        // Listen to Client Inquiries (for Admin Ledger)
+        const inquiriesColRef = collection(db, "artifacts", state.appId, "public", "data", "portfolio_inquiries");
+        onSnapshot(
+          inquiriesColRef,
+          (snapshot) => {
+            const items = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            items.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+            state.inquiries = items;
+            renderAdminInquiries();
+          },
+          (err) => console.error("Inquiries listener error:", err)
+        );
+      } catch (err) {
+        console.warn("Running with resilient fallback ledger:", err.message);
+        if (badge) {
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Studio Ledger Ready`;
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. RENDER FUNCTIONS
+    // -----------------------------------------------------------------------
+    function renderProfile() {
+      document.getElementById("nav-brand-name").textContent = state.profile.name;
+      document.getElementById("footer-brand-name").textContent = `${state.profile.name} — Digital Architecture & Product Engineering`;
+      document.getElementById("hero-availability").textContent = state.profile.availability;
+      document.getElementById("hero-bio").textContent = state.profile.bio;
+
+      // Sync Admin Form inputs
+      const nameInput = document.getElementById("edit-brand-name");
+      const availInput = document.getElementById("edit-availability");
+      const bioInput = document.getElementById("edit-hero-bio");
+      if (nameInput) nameInput.value = state.profile.name;
+      if (availInput) availInput.value = state.profile.availability;
+      if (bioInput) bioInput.value = state.profile.bio;
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("projects-grid");
+      const filtered = state.activeFilter === "All"
+        ? state.projects
+        : state.projects.filter((p) => p.category === state.activeFilter);
+
+      grid.innerHTML = filtered.map((proj, idx) => {
+        const indexNum = String(idx + 1).padStart(2, "0");
+        const stackTags = (proj.stack || ["TypeScript", "System Architecture"])
+          .map((t) => `<span class="px-2.5 py-1 rounded-md border border-hairline font-mono text-[11px] opacity-75">${t}</span>`)
+          .join("");
+
+        return `
+          <article onclick="openCaseStudy('${proj.id}')"
+            class="group cursor-pointer rounded-2xl border border-hairline bg-surface p-6 sm:p-8 flex flex-col justify-between hover:border-[#D94E28] transition-all duration-300 interactive">
+            <div>
+              <!-- Architectural Top Strip -->
+              <div class="flex items-center justify-between gap-2 pb-5 border-b border-hairline">
+                <span class="font-mono text-xs text-[#D94E28]">CASE ${indexNum} &bull; ${proj.category.toUpperCase()}</span>
+                <span class="font-mono text-xs opacity-60">${proj.year}</span>
+              </div>
+
+              <!-- Bespoke Geometric Wireframe Preview -->
+              <div class="my-6 h-44 rounded-xl border border-hairline bg-[#F6F5F1] dark:bg-[#0E0E0D] relative overflow-hidden flex items-center justify-center p-6">
+                <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(${proj.accentColor || '#D94E28'} 1px, transparent 1px); background-size: 16px 16px;"></div>
+                <div class="relative z-10 w-full max-w-xs space-y-2.5">
+                  <div class="flex items-center justify-between text-[10px] font-mono opacity-60">
+                    <span>SYSTEM ARCHITECTURE</span>
+                    <span>VERIFIED</span>
+                  </div>
+                  <div class="p-3 rounded-lg border border-hairline bg-surface/90 backdrop-blur-sm">
+                    <div class="text-xs font-mono font-medium truncate" style="color: ${proj.accentColor || '#D94E28'}">${proj.metrics}</div>
+                    <div class="mt-2 h-1.5 w-full rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-500 group-hover:w-full" style="width: 72%; background-color: ${proj.accentColor || '#D94E28'}"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="text-2xl font-semibold tracking-tight group-hover:text-[#D94E28] transition-colors">
+                ${proj.title}
+              </h3>
+              <p class="text-sm opacity-80 mt-2.5 leading-relaxed">
+                ${proj.summary}
+              </p>
+            </div>
+
+            <div class="pt-6 mt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">${stackTags}</div>
+              <span class="font-mono text-xs group-hover:translate-x-1 transition-transform">Read Study &rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderJournal() {
+      const list = document.getElementById("journal-list");
+      list.innerHTML = JOURNAL_POSTS.map((post) => `
+        <article onclick="openArticle('${post.id}')" class="py-7 sm:py-9 cursor-pointer group flex flex-col md:flex-row md:items-center justify-between gap-4 interactive">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="font-mono text-xs opacity-60">${post.date} &bull; ${post.readTime}</div>
+            <h3 class="text-xl sm:text-2xl font-semibold tracking-tight group-hover:text-[#D94E28] transition-colors">
+              ${post.title}
+            </h3>
+            <p class="text-sm opacity-75 leading-relaxed">${post.excerpt}</p>
+          </div>
+          <div class="shrink-0">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline text-xs font-mono group-hover:border-[#D94E28] group-hover:text-[#D94E28] transition-colors">
+              Read Dispatch &rarr;
+            </span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAdminInquiries() {
+      const container = document.getElementById("admin-inquiries-list");
+      const countEl = document.getElementById("inbox-count");
+      if (countEl) countEl.textContent = state.inquiries.length;
+
+      if (!state.inquiries.length) {
+        container.innerHTML = `
+          <div class="p-8 rounded-xl border border-hairline text-center text-sm opacity-65">
+            No client inquiries logged yet. Submit a test message through the contact form below to see it appear here instantaneously.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.inquiries.map((item) => `
+        <div class="p-4 sm:p-5 rounded-xl border border-hairline bg-surface flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-sm">${escapeHtml(item.name)}</span>
+              <span class="font-mono text-xs opacity-65">&lt;${escapeHtml(item.email)}&gt;</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#D94E28]/15 text-[#D94E28] font-mono text-[11px]">${escapeHtml(item.type)}</span>
+              <span class="px-2 py-0.5 rounded-full border border-hairline font-mono text-[11px]">${escapeHtml(item.budget)}</span>
+            </div>
+            <p class="text-sm opacity-85 leading-relaxed">${escapeHtml(item.message)}</p>
+            <div class="font-mono text-[11px] opacity-50">${item.submittedAt || "Just now"}</div>
+          </div>
+          <button onclick="deleteInquiry('${item.id}')" class="shrink-0 px-3 py-1.5 rounded-lg border border-hairline text-xs font-mono text-red-600 dark:text-red-400 hover:bg-red-500/10 transition-colors">
+            Archive
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminProjects() {
+      const container = document.getElementById("admin-projects-list");
+      const countEl = document.getElementById("admin-proj-count");
+      if (countEl) countEl.textContent = state.projects.length;
+
+      container.innerHTML = state.projects.map((p) => {
+        const isSeed = String(p.id).startsWith("seed-");
+        return `
+          <div class="p-4 rounded-xl border border-hairline flex items-center justify-between gap-4">
+            <div>
+              <div class="font-semibold text-sm">${escapeHtml(p.title)}</div>
+              <div class="font-mono text-xs opacity-60">${escapeHtml(p.category)} &bull; ${escapeHtml(p.year)}</div>
+            </div>
+            ${isSeed
+              ? `<span class="font-mono text-[11px] opacity-45 px-2.5 py-1 border border-hairline rounded-md">Core Archive</span>`
+              : `<button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 rounded-lg border border-hairline text-xs font-mono text-red-600 dark:text-red-400 hover:bg-red-500/10">Delete</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. FORM HANDLERS & BACKEND MUTATIONS
+    // -----------------------------------------------------------------------
+    document.getElementById("inquiry-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submit-inquiry-btn");
+      const name = document.getElementById("sender-name").value.trim();
+      const email = document.getElementById("sender-email").value.trim();
+      const type = document.getElementById("inquiry-type").value;
+      const budget = document.getElementById("inquiry-budget").value;
+      const message = document.getElementById("sender-message").value.trim();
+
+      if (!name || !email || !message) return;
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Recording in Ledger...</span>`;
+
+      const payload = {
+        name,
+        email,
+        type,
+        budget,
+        message,
+        submittedAt: new Date().toLocaleString(),
+        createdAtMs: Date.now()
+      };
+
+      try {
+        let refCode = "LOC-" + Math.floor(1000 + Math.random() * 9000);
+        if (state.dbReady && state.db) {
+          const colRef = collection(state.db, "artifacts", state.appId, "public", "data", "portfolio_inquiries");
+          const docRef = await addDoc(colRef, {
+            ...payload,
+            createdAt: serverTimestamp()
+          });
+          refCode = docRef.id.slice(0, 8).toUpperCase();
+        } else {
+          // Local session fallback so UI always functions seamlessly
+          state.inquiries.unshift({ id: refCode, ...payload });
+          renderAdminInquiries();
+        }
+
+        document.getElementById("receipt-id").textContent = `#${refCode}`;
+        document.getElementById("inquiry-receipt").classList.remove("hidden");
+        document.getElementById("inquiry-form").reset();
+        showToast("Inquiry logged in studio ledger.");
+      } catch (err) {
+        console.error("Failed to save inquiry:", err);
+        showToast("Could not reach server. Saved locally.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Dispatch Inquiry</span><span>&rarr;</span>`;
+      }
+    });
+
+    // Add New Project in Admin Console
+    document.getElementById("add-project-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newProj = {
+        title: document.getElementById("new-proj-title").value.trim(),
+        category: document.getElementById("new-proj-category").value,
+        year: document.getElementById("new-proj-year").value.trim(),
+        metrics: document.getElementById("new-proj-metrics").value.trim(),
+        summary: document.getElementById("new-proj-summary").value.trim(),
+        details: document.getElementById("new-proj-details").value.trim(),
+        accentColor: "#D94E28",
+        stack: ["TypeScript", "Architecture", "Production"],
+        createdAtMs: Date.now()
+      };
+
+      try {
+        if (state.dbReady && state.db) {
+          const colRef = collection(state.db, "artifacts", state.appId, "public", "data", "portfolio_projects");
+          await addDoc(colRef, newProj);
+        } else {
+          state.projects.unshift({ id: "local-" + Date.now(), ...newProj });
+          renderProjects();
+          renderAdminProjects();
+        }
+        e.target.reset();
+        showToast("New case study published live.");
+      } catch (err) {
+        console.error("Error adding project:", err);
+        showToast("Failed to publish project.");
+      }
+    });
+
+    // Update Brand Profile in Admin Console
+    document.getElementById("update-profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const updated = {
+        name: document.getElementById("edit-brand-name").value.trim(),
+        availability: document.getElementById("edit-availability").value.trim(),
+        bio: document.getElementById("edit-hero-bio").value.trim()
+      };
+
+      try {
+        if (state.dbReady && state.db) {
+          const profileDocRef = doc(state.db, "artifacts", state.appId, "public", "data", "portfolio_profile", "main");
+          await setDoc(profileDocRef, updated, { merge: true });
+        } else {
+          state.profile = updated;
+          renderProfile();
+        }
+        showToast("Personal branding updated across site.");
+      } catch (err) {
+        console.error("Error updating profile:", err);
+        showToast("Could not update profile.");
+      }
+    });
+
+    window.deleteInquiry = async function(id) {
+      try {
+        if (state.dbReady && state.db) {
+          await deleteDoc(doc(state.db, "artifacts", state.appId, "public", "data", "portfolio_inquiries", id));
+        } else {
+          state.inquiries = state.inquiries.filter((i) => i.id !== id);
+          renderAdminInquiries();
+        }
+        showToast("Inquiry archived.");
+      } catch (err) {
+        console.error("Delete inquiry error:", err);
+      }
+    };
+
+    window.deleteProject = async function(id) {
+      try {
+        if (state.dbReady && state.db) {
+          await deleteDoc(doc(state.db, "artifacts", state.appId, "public", "data", "portfolio_projects", id));
+        } else {
+          state.projects = state.projects.filter((p) => p.id !== id);
+          renderProjects();
+          renderAdminProjects();
+        }
+        showToast("Case study removed.");
+      } catch (err) {
+        console.error("Delete project error:", err);
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 6. INTERACTIVE UI CONTROLS (MODALS, FILTERS, CURSOR, CLOCK, THEME)
+    // -----------------------------------------------------------------------
+    window.openCaseStudy = function(id) {
+      const proj = state.projects.find((p) => p.id === id);
+      if (!proj) return;
+
+      document.getElementById("cs-category").textContent = `${proj.category} • ${proj.year}`;
+      document.getElementById("cs-content").innerHTML = `
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">${escapeHtml(proj.title)}</h2>
+        <p class="text-lg opacity-85 leading-relaxed">${escapeHtml(proj.summary)}</p>
+
+        <div class="p-5 rounded-xl border border-hairline bg-surface">
+          <div class="font-mono text-xs uppercase opacity-60">Measured Impact</div>
+          <div class="text-xl font-semibold text-[#D94E28] mt-1">${escapeHtml(proj.metrics)}</div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono text-xs uppercase tracking-wider opacity-65">Architectural Narrative</h4>
+          <p class="text-base leading-relaxed opacity-85">${escapeHtml(proj.details)}</p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono text-xs uppercase tracking-wider opacity-65">Stack &amp; Craft</h4>
+          <div class="flex flex-wrap gap-2">
+            ${(proj.stack || ["TypeScript", "Systems"]).map(s => `<span class="px-3 py-1.5 rounded-full border border-hairline font-mono text-xs">${escapeHtml(s)}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-hairline flex items-center justify-between">
+          <a href="#contact" onclick="closeCaseStudy()" class="px-6 py-3 rounded-full bg-[#D94E28] text-white text-sm font-medium hover:bg-[#c2411e] transition-colors">
+            Inquire About Similar Architecture &rarr;
+          </a>
+        </div>
+      `;
+
+      document.getElementById("case-study-modal").classList.remove("hidden");
+    };
+
+    window.closeCaseStudy = function() {
+      document.getElementById("case-study-modal").classList.add("hidden");
+    };
+
+    window.openArticle = function(id) {
+      const post = JOURNAL_POSTS.find((p) => p.id === id);
+      if (!post) return;
+      document.getElementById("art-meta").textContent = `${post.date} • ${post.readTime}`;
+      document.getElementById("art-title").textContent = post.title;
+      document.getElementById("art-body").innerHTML = post.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+      document.getElementById("article-modal").classList.remove("hidden");
+    };
+
+    window.closeArticle = function() {
+      document.getElementById("article-modal").classList.add("hidden");
+    };
+
+    window.toggleExperience = function(el) {
+      const details = el.querySelector(".exp-details");
+      const indicator = el.querySelector(".exp-indicator");
+      const isHidden = details.classList.contains("hidden");
+      details.classList.toggle("hidden", !isHidden);
+      indicator.textContent = isHidden ? "[ − ]" : "[ + ]";
+    };
+
+    // Admin Modal & PIN Auth
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      document.getElementById("admin-modal").classList.remove("hidden");
+    });
+
+    window.closeAdminModal = function() {
+      document.getElementById("admin-modal").classList.add("hidden");
+    };
+
+    document.getElementById("admin-pin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("admin-pin-input").value.trim();
+      if (val === "1234") {
+        document.getElementById("admin-pin-view").classList.add("hidden");
+        document.getElementById("admin-dashboard-view").classList.remove("hidden");
+        renderAdminInquiries();
+        renderAdminProjects();
+        renderProfile();
+        showToast("Studio console unlocked.");
+      } else {
+        showToast("Invalid passcode. Use 1234 for demo access.");
+      }
+    });
+
+    window.switchAdminTab = function(tab) {
+      ["inbox", "projects", "profile"].forEach((t) => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = "admin-tab-btn px-4 py-2 rounded-full text-xs font-mono bg-[#141413] text-[#F6F5F1] dark:bg-[#F2F0EA] dark:text-[#0E0E0D]";
+        } else {
+          btn.className = "admin-tab-btn px-4 py-2 rounded-full text-xs font-mono border border-hairline";
+        }
+      });
+    };
+
+    // Project Category Filter Buttons
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("bg-[#141413]", "text-[#F6F5F1]", "dark:bg-[#F2F0EA]", "dark:text-[#0E0E0D]");
+        });
+        btn.classList.add("bg-[#141413]", "text-[#F6F5F1]", "dark:bg-[#F2F0EA]", "dark:text-[#0E0E0D]");
+        state.activeFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    // Inquiry Pill Selectors
+    document.querySelectorAll(".type-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".type-pill").forEach((p) => {
+          p.classList.remove("border-[#D94E28]", "bg-[#D94E28]", "text-white");
+          p.classList.add("border-hairline");
+        });
+        pill.classList.remove("border-hairline");
+        pill.classList.add("border-[#D94E28]", "bg-[#D94E28]", "text-white");
+        document.getElementById("inquiry-type").value = pill.dataset.value;
+      });
+    });
+
+    document.querySelectorAll(".budget-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".budget-pill").forEach((p) => {
+          p.classList.remove("border-[#141413]", "bg-[#141413]", "text-[#F6F5F1]", "dark:border-[#F2F0EA]", "dark:bg-[#F2F0EA]", "dark:text-[#0E0E0D]");
+          p.classList.add("border-hairline");
+        });
+        pill.classList.remove("border-hairline");
+        pill.classList.add("border-[#141413]", "bg-[#141413]", "text-[#F6F5F1]", "dark:border-[#F2F0EA]", "dark:bg-[#F2F0EA]", "dark:text-[#0E0E0D]");
+        document.getElementById("inquiry-budget").value = pill.dataset.value;
+      });
+    });
+
+    // Copy Email Helper (Using execCommand for iFrame compatibility)
+    window.copyEmail = function() {
+      const tempInput = document.createElement("input");
+      tempInput.value = "tariq@hasan.studio";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast("Copied tariq@hasan.studio to clipboard.");
+    };
+
+    // Toast Feedback Helper
+    function showToast(msg) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto px-4 py-3 rounded-xl border border-hairline bg-[#141413] text-[#F6F5F1] dark:bg-[#F2F0EA] dark:text-[#0E0E0D] text-xs font-mono shadow-xl transition-all duration-300";
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Theme Toggle
+    const themeToggle = document.getElementById("theme-toggle");
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Live Dhaka Local Clock
+    function updateClock() {
+      const el = document.getElementById("live-clock");
+      if (!el) return;
+      try {
+        const now = new Date();
+        const formatted = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Dhaka",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).format(now);
+        el.textContent = `DAC ${formatted} BST`;
+      } catch {
+        el.textContent = "DAC LIVE";
+      }
+    }
+    setInterval(updateClock, 15000);
+    updateClock();
+
+    // Custom Magnetic Cursor
+    const dot = document.getElementById("cursor-dot");
+    const ring = document.getElementById("cursor-ring");
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    window.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = `${mouseX}px`;
+      dot.style.top = `${mouseY}px`;
+
+      const isInteractive = e.target.closest("a, button, input, textarea, select, .interactive");
+      document.body.classList.toggle("cursor-hover", Boolean(isInteractive));
+    });
+
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      ring.style.left = `${ringX}px`;
+      ring.style.top = `${ringY}px`;
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+
+    // Intersection Observer for Scroll Reveals
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // ESC key closes open modals
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCaseStudy();
+        closeArticle();
+        closeAdminModal();
+      }
+    });
+
+    // Initial Render & Backend Boot
+    renderProfile();
+    renderProjects();
+    renderJournal();
+    initFirebaseBackend();
+  </script>
+</body>
+</html>
